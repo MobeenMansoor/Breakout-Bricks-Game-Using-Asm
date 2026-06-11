@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breakout: Neon Override</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Background Canvas -->
+        <canvas id="bg-canvas"></canvas>
+        
+        <!-- Main Game Canvas -->
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- UI Overlay -->
+        <div id="ui-layer">
+            <div id="hud">
+                <div class="hud-item">
+                    <span class="label">SCORE</span>
+                    <span id="score-display" class="value">000000</span>
+                </div>
+                <div class="hud-item center-hud">
+                    <span class="label">LEVEL</span>
+                    <span id="level-display" class="value">1</span>
+                </div>
+                <div class="hud-item right-hud">
+                    <span class="label">LIVES</span>
+                    <span id="lives-display" class="value">❤️❤️❤️❤️❤️</span>
+                </div>
+            </div>
+            
+            <div id="combo-display" class="hidden">
+                <span class="combo-text">COMBO</span>
+                <span id="combo-value">x2</span>
+            </div>
+            
+            <!-- Screens -->
+            <div id="screen-menu" class="screen active">
+                <h1 class="glitch" data-text="BREAKOUT">BREAKOUT</h1>
+                <h2 class="subtitle">NEON OVERRIDE</h2>
+                <p class="blink mt-2">PRESS SPACE TO START</p>
+                <button id="start-btn" class="neon-btn">START SYSTEM</button>
+                <div class="controls">
+                    <p>← → ARROWS to move</p>
+                    <p>SPACE to launch ball</p>
+                </div>
+                <p id="conn-status" class="status-connecting">Connecting to Assembly Backend...</p>
+            </div>
+            
+            <!-- Game Over -->
+            <div id="screen-gameover" class="screen">
+                <h1>GAME OVER</h1>
+                <h2>FINAL SCORE: <span id="final-score">0</span></h2>
+                <button id="play-again-btn" class="neon-btn mt-2">PLAY AGAIN</button>
+            </div>
+            
+            <!-- Level Clear -->
+            <div id="screen-levelclear" class="screen">
+                <h1 class="glitch" data-text="SECTOR CLEARED">SECTOR CLEARED</h1>
+                <p>PREPARING NEXT SECTOR...</p>
+                <button id="levelclear-btn" class="neon-btn mt-2">CONTINUE</button>
+            </div>
+            
+            <!-- Win -->
+            <div id="screen-win" class="screen">
+                <h1 class="glitch" data-text="SYSTEM RESTORED">SYSTEM RESTORED</h1>
+                <h2>ALL 3 SECTORS CLEARED!</h2>
+                <p>FINAL SCORE: <span id="win-score">0</span></p>
+                <button id="win-play-again-btn" class="neon-btn mt-2">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/audio.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/websocket.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

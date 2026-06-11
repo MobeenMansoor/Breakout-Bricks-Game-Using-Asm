@@ -1,0 +1,7 @@
+node_modules/
+build/
+*.bin
+*.obj
+*.com
+*.exe
+.DS_Store

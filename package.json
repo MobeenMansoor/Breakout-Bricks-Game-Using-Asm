@@ -1,0 +1,17 @@
+{
+  "name": "breakout-coal-project",
+  "version": "1.0.0",
+  "description": "Breakout / Brick Breaker — 16-bit Assembly backend + Web frontend",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "pptxgenjs": "^4.0.1",
+    "ws": "^8.16.0"
+  },
+  "author": "COAL Project",
+  "license": "MIT"
+}
